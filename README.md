@@ -5,11 +5,14 @@ Two case-preserving lookup lists for code auditing, covering 50 languages:
 - [By language](tainted-kitchen-sink-by-lang.json): start here to reduce unrelated matches.
 - [Global](tainted-kitchen-sink.json): the sorted union within each role. An identifier can legitimately occur in both roles.
 
+> [!IMPORTANT]
+> These are **audit leads, not vulnerability findings**. The lists are broad on purpose: they trade precision for coverage, so expect many matches to be safe. Don't use the lists as a pass/fail check.
+>
+> Whether a match matters depends on context. For example, `open` depends on the mode, `HttpClient.SendAsync` on the destination, and `yaml.load` on the loader. The data does not trace values, resolve imports, or determine whether a call is safe. It contains no payloads, rule bodies, or AST matchers.
+
 Each file is a JSON object with a `metadata` block. Load a `sinks` or `sources` array into a `set` for membership tests.
 
-These are **audit leads, not vulnerability findings**. For example, `open` depends on the mode, `HttpClient.SendAsync` on the destination, and `yaml.load` on the loader. The data does not trace values, resolve imports, or determine whether a call is safe. It contains no payloads, rule bodies, or AST matchers.
-
-## Use the dataset
+## Use the dataset directly
 
 The release consists of the two JSON files at the repository root, the [`tks.py`](tks.py) helper, this README, the [MIT license](LICENSE), and the [Git ignore list](.gitignore). Build scripts, tests, and intermediate data are local-only and are not included in a clone. No SAST engine or additional package is needed to read the files.
 
