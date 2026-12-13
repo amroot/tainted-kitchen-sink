@@ -1,0 +1,8 @@
+# Publish only the dataset, its helper and its documentation.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/tainted-kitchen-sink.json
+!/tainted-kitchen-sink-by-lang.json
+!/tks.py
